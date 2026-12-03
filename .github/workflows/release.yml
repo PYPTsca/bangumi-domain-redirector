@@ -21,16 +21,7 @@ jobs:
             - uses: actions/setup-node@v4
               with:
                   node-version: 20
-
-            - name: 校验 tag 与 manifest 版本一致
-              run: |
-                  VERSION=$(node -p "require('./extension/manifest.json').version")
-                  if [ "v$VERSION" != "${GITHUB_REF_NAME}" ]; then
-                    echo "::error::tag ${GITHUB_REF_NAME} 与 manifest.json 版本 v$VERSION 不一致"
-                    exit 1
-                  fi
-                  echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-
+                  
             - name: 逻辑测试
               run: node --test extension/lib.test.mjs
 

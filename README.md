@@ -5,11 +5,15 @@
 
   <p>把番组计划（Bangumi）官方域名重定向到你常用的镜像站，支持手动填写的和自动检测的镜像站</p>
 
+  ![GitHub License](https://img.shields.io/github/license/PYPTsca/bangumi-domain-redirector)
+
 </div>
 
 ## 安装
 
-...
+1. 从 [Releases](https://github.com/PYPTsca/bangumi-domain-redirector/releases/) 下载扩展压缩包；
+2. 在浏览器的扩展页面打开开发者模式；
+3. 将压缩包拖入浏览器完成安装
 
 ## 使用
 
