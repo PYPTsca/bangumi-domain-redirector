@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8" />
+        <title>Bangumi Domain Redirector</title>
+        <style>
+            :root {
+                color-scheme: light dark;
+                --fg: #1f2328;
+                --muted: #656d76;
+                --line: #d0d7de;
+                --bg: #ffffff;
+                --danger: #cf222e;
+                --accent: #0969da;
+            }
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --fg: #e6edf3;
+                    --muted: #9198a1;
+                    --line: #30363d;
+                    --bg: #0d1117;
+                    --danger: #ff7b72;
+                    --accent: #4493f8;
+                }
+            }
+            body {
+                width: 300px;
+                margin: 0;
+                padding: 12px 14px 14px;
+                background: var(--bg);
+                color: var(--fg);
+                font:
+                    13px/1.5 system-ui,
+                    -apple-system,
+                    "Segoe UI",
+                    sans-serif;
+            }
+            h1 {
+                margin: 0 0 10px;
+                font-size: 14px;
+            }
+            dl {
+                display: grid;
+                grid-template-columns: auto 1fr;
+                gap: 4px 10px;
+                margin: 0 0 12px;
+            }
+            dt {
+                color: var(--muted);
+            }
+            dd {
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+            .error {
+                color: var(--danger);
+            }
+            button {
+                font: inherit;
+                padding: 5px 10px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                background: transparent;
+                color: var(--fg);
+                cursor: pointer;
+            }
+            button.primary {
+                border-color: var(--accent);
+                color: var(--accent);
+            }
+            button:disabled {
+                opacity: 0.55;
+                cursor: default;
+            }
+            .row {
+                display: flex;
+                gap: 6px;
+                margin-top: 8px;
+            }
+            input {
+                flex: 1;
+                min-width: 0;
+                padding: 5px 8px;
+                font: inherit;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                background: transparent;
+                color: var(--fg);
+            }
+            .hint {
+                margin: 10px 0 0;
+                color: var(--muted);
+                font-size: 12px;
+            }
+            footer {
+                display: flex;
+                justify-content: space-between;
+                gap: 8px;
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px solid var(--line);
+                color: var(--muted);
+                font-size: 12px;
+            }
+            footer a {
+                color: var(--accent);
+                text-decoration: none;
+            }
+            footer a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Bangumi Domain Redirector</h1>
+        <dl>
+            <dt>模式</dt>
+            <dd id="mode">-</dd>
+            <dt>跳转到</dt>
+            <dd id="target">-</dd>
+            <dt>上次检测</dt>
+            <dd id="checked">-</dd>
+        </dl>
+        <p id="error" class="error" hidden></p>
+        <div class="row">
+            <button id="refresh" class="primary" type="button">重新检测</button>
+            <button id="auto" type="button">切回自动</button>
+        </div>
+        <div class="row">
+            <input id="host" type="text" placeholder="固定域名，如 bgm.tv" />
+            <button id="save" type="button">保存</button>
+        </div>
+        <p class="hint">
+            规则在 DNS
+            解析前生效，官方域名被墙时也能跳转。固定域名模式不请求镜像 API。
+        </p>
+        <footer>
+            <span id="version"></span>
+            <a id="homepage" target="_blank" rel="noopener noreferrer"
+                >项目主页</a
+            >
+        </footer>
+        <script src="popup.js"></script>
+    </body>
+</html>

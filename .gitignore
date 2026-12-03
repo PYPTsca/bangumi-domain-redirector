@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Node (仅用于本地语法检查/临时脚本)
+node_modules/
+package-lock.json
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp

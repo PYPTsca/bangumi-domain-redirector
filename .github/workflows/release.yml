@@ -1,0 +1,59 @@
+name: Release
+
+on:
+    push:
+        tags: ["v*"]
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: release-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 20
+
+            - name: 校验 tag 与 manifest 版本一致
+              run: |
+                  VERSION=$(node -p "require('./extension/manifest.json').version")
+                  if [ "v$VERSION" != "${GITHUB_REF_NAME}" ]; then
+                    echo "::error::tag ${GITHUB_REF_NAME} 与 manifest.json 版本 v$VERSION 不一致"
+                    exit 1
+                  fi
+                  echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+            - name: 逻辑测试
+              run: node --test extension/lib.test.mjs
+
+            - name: 打包 zip（manifest.json 位于压缩包根目录）
+              run: |
+                  ZIP="bangumi-domain-redirector-v${VERSION}.zip"
+                  (cd extension && zip -qr "../$ZIP" . -x "*.test.mjs" "*.DS_Store")
+                  unzip -l "$ZIP" | head -20
+                  echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+
+            - uses: actions/upload-artifact@v4
+              with:
+                  name: extension-zip
+                  path: ${{ env.ZIP }}
+
+            - name: 创建或更新 Release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+                    gh release upload "${GITHUB_REF_NAME}" "$ZIP" --clobber
+                  else
+                    gh release create "${GITHUB_REF_NAME}" "$ZIP" \
+                      --title "${GITHUB_REF_NAME}" \
+                      --generate-notes
+                  fi

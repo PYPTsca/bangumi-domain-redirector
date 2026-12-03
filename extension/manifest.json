@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "Bangumi Domain Redirector",
+    "short_name": "BGM Redirect",
+    "version": "1.0.0",
+    "description": "把 bangumi.tv / bgm.tv / chii.in 重定向到常用镜像；可自动挑选当前能访问的镜像，官方域名被墙时也能跳转。",
+    "homepage_url": "https://github.com/PYPTsca/bangumi-domain-redirector",
+    "minimum_chrome_version": "101",
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "permissions": ["declarativeNetRequest", "storage", "alarms"],
+    "host_permissions": ["<all_urls>"],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_title": "Bangumi Domain Redirector",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    }
+}
