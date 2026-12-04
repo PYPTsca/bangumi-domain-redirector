@@ -6,6 +6,7 @@
   <p>把番组计划（Bangumi）官方域名重定向到你常用的镜像站，支持手动填写的和自动检测的镜像站</p>
 
   ![GitHub License](https://img.shields.io/github/license/PYPTsca/bangumi-domain-redirector)
+  ![GitHub Release](https://img.shields.io/github/v/release/PYPTsca/bangumi-domain-redirector)
 
 </div>
 
